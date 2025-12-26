@@ -6,7 +6,6 @@ export class ElementsPage {
   constructor(page: Page) {
     this.page = page;
   }
-
   async textBoxFill() {
     await this.page.getByText('Text Box').click();
     await this.page.getByRole('textbox', { name: 'Full Name' }).fill('Arfa');
@@ -15,7 +14,6 @@ export class ElementsPage {
     await this.page.locator('#permanentAddress').fill('abcd');
     await this.page.getByRole('button', { name: 'Submit' }).click();
   }
-
   async buttonsClick() {
     await this.page.getByText('Buttons').click();
     await this.page.locator('#doubleClickBtn').dblclick();

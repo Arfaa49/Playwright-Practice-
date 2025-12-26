@@ -34,20 +34,17 @@ test('has title', async ({ page }) => {
 
 test('navigate to demoqa and check title', async ({ page }) => {
   await page.goto('https://demoqa.com/');
-  //await page.goto('https://demoqa.com/', { waitUntil: 'networkidle' });
   await expect(page).toHaveTitle(/DEMOQA/);
   await page.getByRole('heading', { name: 'Elements' }).click()
   await page.getByText('Buttons').click()
   await page.locator('#doubleClickBtn').dblclick()
   await page.locator('#rightClickBtn').click()
 await page.getByRole('button', { name: 'Click Me', exact: true }).click()
-//await page.locator('#P0mgF').click();
 });
 
 
 test(' check title', async ({ page }) => {
   await page.goto('https://demoqa.com/');
-  //await page.goto('https://demoqa.com/', { waitUntil: 'networkidle' });
   await expect(page).toHaveTitle(/DEMOQA/);
 await page.getByRole('heading', { name: 'Forms' }).click()
 await page.getByText('Practice Form').click()
@@ -68,14 +65,10 @@ await page.locator('#hobbies-checkbox-1').check({ force: false })
 await page.locator('#uploadPicture').click()
 
 await page.setInputFiles('input[type="file"]', '/Users/mac/Desktop/practice test/tests/Qawwali Invitation.png');
-//await expect( page.getByText('Qawwali Invitation.png')).toBeVisible();
-
 await page.locator('#currentAddress').fill('lahore')
 await page.getByText('Select State').click();
 await page.getByText('NCR' , { exact: true }).click();
 await page.locator('#submit').click()
-
-
 });
 
 

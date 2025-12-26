@@ -6,11 +6,9 @@ export class FormsPage {
   constructor(page: Page) {
     this.page = page;
   }
-
   async openPracticeForm() {
     await this.page.getByText('Practice Form').click();
   }
-
   async fillForm() {
     await this.page.locator('#firstName').fill('Arfa');
     await this.page.locator('#lastName').fill('Saleem');
